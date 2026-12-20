@@ -60,7 +60,7 @@ export default function LeadList({ leads, showSales = false }: Props) {
             <a
               href={whatsappLink(
                 lead.sales.whatsapp,
-                `Halo, saya menindaklanjuti minat ${lead.name} tentang ${lead.package?.name ?? "XL HOME"}.`,
+                `Halo kak ${lead.name}, saya mau konfirmasi untuk pemesanan paket ${lead.package?.name ?? "XL HOME"}. Apakah mau diproses hari ini kak?`,
               )}
               target="_blank"
               rel="noreferrer"

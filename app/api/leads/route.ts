@@ -77,6 +77,7 @@ export async function POST(request: Request) {
     });
 
     if (error) {
+      console.error("Gagal menyimpan lead:", error);
       return NextResponse.json(
         { error: "Gagal menyimpan data. Silakan coba lagi." },
         { status: 500 },
