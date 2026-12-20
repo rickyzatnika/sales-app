@@ -49,3 +49,12 @@ export function productPriceSuffix(product: Pick<Product, "billing_type">) {
   if (product.billing_type === "pay_3_get_3") return "/3 bulan (Pay 3 Get 3)";
   return "/bulan";
 }
+
+export function formatPromoUntil(value: string) {
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Jakarta",
+  }).format(new Date(`${value}T00:00:00+07:00`));
+}

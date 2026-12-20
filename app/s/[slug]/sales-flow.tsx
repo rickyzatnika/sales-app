@@ -3,7 +3,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 
-import { formatRupiah, productPriceSuffix, whatsappLink } from "@/lib/constants";
+import {
+  formatPromoUntil,
+  formatRupiah,
+  productPriceSuffix,
+  whatsappLink,
+} from "@/lib/constants";
 import type { Product } from "@/lib/types";
 
 type SubmitState = {
@@ -178,12 +183,25 @@ export default function SalesFlow({
                   {item.promo_label}
                 </p>
               ) : null}
+              {item.original_price ? (
+                <p className="mt-1 text-sm text-slate-400 line-through">
+                  {formatRupiah(item.original_price)}
+                </p>
+              ) : null}
               <p className="mt-1 text-xl font-bold">
                 {formatRupiah(item.price)}
                 <span className="text-sm font-normal text-slate-500">
                   {productPriceSuffix(item)}
                 </span>
               </p>
+              {item.monthly_saving ? (
+                <p className="mt-1 inline-flex w-fit rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-800">
+                  Hemat {formatRupiah(item.monthly_saving)}/bulan
+                </p>
+              ) : null}
+              {item.tax_included === false ? (
+                <p className="mt-1 text-xs text-slate-500">Belum termasuk PPN</p>
+              ) : null}
               <p className="mt-2 text-xs text-slate-500">
                 {item.installation_free
                   ? "Instalasi gratis"
@@ -198,8 +216,22 @@ export default function SalesFlow({
                   ))}
                 </ul>
               ) : null}
+              {item.addons?.length ? (
+                <ul className="mt-2 space-y-1 text-sm text-blue-800">
+                  {item.addons.map((addon, i) => (
+                    <li key={i} className="rounded-lg bg-blue-50 px-3 py-2">
+                      {addon.description}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {item.description ? (
                 <p className="mt-3 text-sm text-slate-600">{item.description}</p>
+              ) : null}
+              {item.promo_valid_until ? (
+                <p className="mt-2 text-xs text-slate-500">
+                  Berlaku sampai {formatPromoUntil(item.promo_valid_until)}
+                </p>
               ) : null}
               <button
                 type="button"

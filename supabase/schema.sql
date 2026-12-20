@@ -21,6 +21,8 @@ create table public.products (
     speed_mbps integer not null,
 
     price numeric(12,2) not null,
+    original_price numeric(12,2),
+    monthly_saving numeric(12,2),
     billing_type varchar(30),
     promo_label varchar(50),
 
@@ -28,6 +30,9 @@ create table public.products (
     installation_free boolean default false,
 
     bonuses jsonb default '[]'::jsonb,
+    addons jsonb default '[]'::jsonb,
+    tax_included boolean,
+    promo_valid_until date,
 
     description text,
     is_active boolean default true,
@@ -36,7 +41,7 @@ create table public.products (
     updated_at timestamptz default now(),
 
     constraint valid_category
-      check (category in ('FTTH', 'FWA'))
+      check (category in ('FTTH', 'FWA', 'COMBO'))
 );
 
 create table public.leads (
@@ -283,4 +288,98 @@ values
     FALSE,
     '["Gratis Vidio Lite", "Gratis Catchplay+"]',
     'Internet tanpa kabel, jangkauan lebih luas'
+);
+
+insert into public.products (
+    name,
+    category,
+    speed_mbps,
+    price,
+    original_price,
+    monthly_saving,
+    billing_type,
+    promo_label,
+    installation_fee,
+    installation_free,
+    bonuses,
+    addons,
+    tax_included,
+    promo_valid_until,
+    description
+)
+values
+(
+    'XL HOME COMBO 50 Mbps + PRIO 80GB',
+    'COMBO',
+    50,
+    239000,
+    299000,
+    60000,
+    'monthly',
+    'XL HOME COMBO',
+    NULL,
+    FALSE,
+    '[
+      "Unlimited telepon XL/AXIS/SMARTFREN",
+      "Google Cloud 400GB selama 6 bulan",
+      "Google Gemini selama 6 bulan"
+    ]',
+    '[
+      {
+        "description": "Tambah Rp40.000 untuk mendapatkan 2 nomor XL Prioritas"
+      }
+    ]',
+    FALSE,
+    '2027-01-16',
+    'Internet rumah 50 Mbps dan XL Prioritas PRIO 80GB, 1 nomor XL Prioritas.'
+),
+(
+    'XL HOME COMBO 50 Mbps + ULTRA 5G+',
+    'COMBO',
+    50,
+    289000,
+    399000,
+    110000,
+    'monthly',
+    'XL HOME COMBO',
+    NULL,
+    FALSE,
+    '[
+      "Unlimited telepon XL/AXIS/SMARTFREN",
+      "Google Cloud 400GB selama 6 bulan",
+      "Google Gemini selama 6 bulan"
+    ]',
+    '[
+      {
+        "description": "Tambah Rp60.000 untuk mendapatkan 2 nomor XL Prioritas"
+      }
+    ]',
+    FALSE,
+    '2027-01-16',
+    'Internet rumah 50 Mbps dan XL Prioritas ULTRA 5G+, unlimited, 1 nomor XL Prioritas, 5GB Instant Roaming dan roaming di 9 negara.'
+),
+(
+    'XL HOME COMBO 100 Mbps + ULTRA 5G+',
+    'COMBO',
+    100,
+    369000,
+    619000,
+    250000,
+    'monthly',
+    'XL HOME COMBO',
+    NULL,
+    FALSE,
+    '[
+      "Unlimited telepon XL/AXIS/SMARTFREN",
+      "Google Cloud 400GB selama 6 bulan",
+      "Google Gemini selama 6 bulan"
+    ]',
+    '[
+      {
+        "description": "Tambah Rp20.000 untuk mendapatkan 3 nomor XL Prioritas"
+      }
+    ]',
+    FALSE,
+    '2027-01-16',
+    'Internet rumah 100 Mbps dan XL Prioritas ULTRA 5G+, unlimited, 2 nomor XL Prioritas, 5GB Instant Roaming dan roaming di 9 negara.'
 );

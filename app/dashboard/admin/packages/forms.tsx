@@ -30,6 +30,7 @@ function Feedback({ state }: { state: AdminState }) {
 }
 
 function ProductFields({ item }: { item?: Product }) {
+  const addonText = (item?.addons ?? []).map((a) => a.description).join("\n");
   return (
     <>
       <label className="grid gap-1 text-sm font-medium">
@@ -52,6 +53,7 @@ function ProductFields({ item }: { item?: Product }) {
         >
           <option value="FTTH">FTTH</option>
           <option value="FWA">FWA</option>
+          <option value="COMBO">COMBO</option>
         </select>
       </label>
       <label className="grid gap-1 text-sm font-medium">
@@ -78,6 +80,30 @@ function ProductFields({ item }: { item?: Product }) {
         />
       </label>
       <label className="grid gap-1 text-sm font-medium">
+        Harga normal (coret)
+        <input
+          name="original_price"
+          type="number"
+          min={0}
+          step="0.01"
+          placeholder="Opsional"
+          defaultValue={item?.original_price ?? ""}
+          className={inputClass}
+        />
+      </label>
+      <label className="grid gap-1 text-sm font-medium">
+        Hemat per bulan
+        <input
+          name="monthly_saving"
+          type="number"
+          min={0}
+          step="0.01"
+          placeholder="Opsional"
+          defaultValue={item?.monthly_saving ?? ""}
+          className={inputClass}
+        />
+      </label>
+      <label className="grid gap-1 text-sm font-medium">
         Tipe billing
         <input
           name="billing_type"
@@ -90,7 +116,7 @@ function ProductFields({ item }: { item?: Product }) {
         Label promo
         <input
           name="promo_label"
-          placeholder="Pay 3 Get 4"
+          placeholder="XL HOME COMBO"
           defaultValue={item?.promo_label ?? ""}
           className={inputClass}
         />
@@ -117,12 +143,45 @@ function ProductFields({ item }: { item?: Product }) {
         />
         Instalasi gratis
       </label>
+      <label className="grid gap-1 text-sm font-medium">
+        Termasuk pajak
+        <select
+          name="tax_included"
+          defaultValue={
+            item?.tax_included == null ? "" : item.tax_included ? "true" : "false"
+          }
+          className={inputClass}
+        >
+          <option value="">-</option>
+          <option value="true">Ya</option>
+          <option value="false">Tidak (belum termasuk PPN)</option>
+        </select>
+      </label>
+      <label className="grid gap-1 text-sm font-medium">
+        Promo berlaku sampai
+        <input
+          name="promo_valid_until"
+          type="date"
+          defaultValue={item?.promo_valid_until ?? ""}
+          className={inputClass}
+        />
+      </label>
       <label className="grid gap-1 text-sm font-medium sm:col-span-2">
         Bonus (pisahkan dengan baris baru/koma)
         <textarea
           name="bonuses"
           rows={2}
           defaultValue={(item?.bonuses ?? []).join("\n")}
+          className={inputClass}
+        />
+      </label>
+      <label className="grid gap-1 text-sm font-medium sm:col-span-2">
+        Add-on (1 baris = 1 add-on)
+        <textarea
+          name="addons"
+          rows={2}
+          defaultValue={addonText}
+          placeholder="Tambah Rp40.000 untuk mendapatkan 2 nomor XL Prioritas"
           className={inputClass}
         />
       </label>

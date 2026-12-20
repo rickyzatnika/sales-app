@@ -52,7 +52,18 @@ const bonusSchema = z.preprocess((value) => {
     .split(/\r?\n|,/)
     .map((item) => item.trim())
     .filter(Boolean);
-}, z.array(z.string().min(1).max(80)).max(10));
+}, z.array(z.string().min(1).max(120)).max(10));
+
+const addonSchema = z.preprocess((value) => {
+  if (typeof value !== "string") return [];
+  const trimmed = value.trim();
+  if (!trimmed) return [];
+  return trimmed
+    .split(/\r?\n/)
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .map((description) => ({ description }));
+}, z.array(z.object({ description: z.string().min(1).max(200) })).max(10));
 
 const optionalNullableString = (max: number) =>
   z.preprocess((value) => {
@@ -68,11 +79,29 @@ const optionalNullableNumber = () =>
     return value;
   }, z.coerce.number().min(0).max(100_000_000).nullable());
 
+const optionalNullableBoolean = () =>
+  z.preprocess((value) => {
+    if (value === "true" || value === true || value === "on") return true;
+    if (value === "false" || value === false) return false;
+    if (typeof value === "string" && value.trim() === "") return null;
+    if (value === null || value === undefined) return null;
+    return null;
+  }, z.boolean().nullable());
+
+const optionalNullableDate = () =>
+  z.preprocess((value) => {
+    if (typeof value !== "string") return null;
+    const trimmed = value.trim();
+    return trimmed === "" ? null : trimmed;
+  }, z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable());
+
 export const productSchema = z.object({
   name: z.string().trim().min(2).max(150),
-  category: z.enum(["FTTH", "FWA"]),
+  category: z.enum(["FTTH", "FWA", "COMBO"]),
   speed_mbps: z.coerce.number().int().positive().max(100_000),
   price: z.coerce.number().min(0).max(100_000_000),
+  original_price: optionalNullableNumber(),
+  monthly_saving: optionalNullableNumber(),
   billing_type: optionalNullableString(30),
   promo_label: optionalNullableString(50),
   installation_fee: optionalNullableNumber(),
@@ -81,6 +110,9 @@ export const productSchema = z.object({
     z.boolean(),
   ),
   bonuses: bonusSchema,
+  addons: addonSchema,
+  tax_included: optionalNullableBoolean(),
+  promo_valid_until: optionalNullableDate(),
   description: optionalNullableString(1000),
 });
 

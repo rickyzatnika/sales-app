@@ -18,7 +18,11 @@ export type Profile = {
   created_at: string;
 };
 
-export type ProductCategory = "FTTH" | "FWA";
+export type ProductCategory = "FTTH" | "FWA" | "COMBO";
+
+export type ProductAddon = {
+  description: string;
+};
 
 export type Product = {
   id: string;
@@ -26,11 +30,16 @@ export type Product = {
   category: ProductCategory;
   speed_mbps: number;
   price: number;
+  original_price: number | null;
+  monthly_saving: number | null;
   billing_type: string | null;
   promo_label: string | null;
   installation_fee: number | null;
   installation_free: boolean;
   bonuses: string[];
+  addons: ProductAddon[];
+  tax_included: boolean | null;
+  promo_valid_until: string | null;
   description: string | null;
   is_active: boolean;
   created_at: string;
