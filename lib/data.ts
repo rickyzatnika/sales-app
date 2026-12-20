@@ -51,7 +51,6 @@ export async function getProducts(client: Client, activeOnly = false) {
   let query = client
     .from("products")
     .select("*")
-    .order("category")
     .order("speed_mbps")
     .order("price");
 
@@ -59,7 +58,14 @@ export async function getProducts(client: Client, activeOnly = false) {
 
   const { data, error } = await query;
   if (error) throw error;
-  return (data ?? []) as unknown as Product[];
+
+  const categoryOrder: Record<string, number> = { FWA: 0, FTTH: 1, COMBO: 2 };
+  return ((data ?? []) as unknown as Product[]).sort(
+    (a, b) =>
+      (categoryOrder[a.category] ?? 9) - (categoryOrder[b.category] ?? 9) ||
+      a.speed_mbps - b.speed_mbps ||
+      a.price - b.price,
+  );
 }
 
 export async function getSales(client: Client) {
